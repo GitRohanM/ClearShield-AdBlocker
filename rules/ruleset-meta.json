@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-12-01T07:56:40.753Z",
+  "counts": {
+    "ads": {
+      "network": 104,
+      "cosmetic": 48
+    },
+    "trackers": {
+      "network": 90,
+      "cosmetic": 4
+    },
+    "annoyances": {
+      "network": 15,
+      "cosmetic": 15
+    },
+    "youtube": {
+      "network": 12,
+      "cosmetic": 25
+    }
+  },
+  "totalStaticNetworkRules": 221,
+  "staticRuleBudget": 25000
+}

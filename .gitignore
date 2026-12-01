@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build & packaging outputs
+dist/
+*.zip
+*.xpi
+*.crx
+*.pem
+
+# Generated binaries (re-created by `npm run generate:icons` / `npm run build:all`)
+assets/icons/*.png
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*

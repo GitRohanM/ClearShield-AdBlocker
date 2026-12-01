@@ -1,0 +1,45 @@
+name: Broken Site / Filter Issue
+description: Report a website broken by blocking rules or missed ads/trackers
+title: "[Filter]: "
+labels: ["filters"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Website URL
+      placeholder: "https://example.com/page"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue Type
+      options:
+        - Site functionality or layout is broken
+        - Ads or trackers are not blocked
+        - Anti-adblock notice appears
+    validations:
+      required: true
+  - type: checkboxes
+    id: lists
+    attributes:
+      label: Enabled Filter Lists
+      options:
+        - label: Ads & Ad Networks
+        - label: Trackers & Analytics
+        - label: Annoyances
+        - label: Custom rules / Remote subscriptions
+  - type: checkboxes
+    id: verify_allowlist
+    attributes:
+      label: Verification
+      options:
+        - label: Pausing ClearShield on this site fixes the issue
+          required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Describe what broke or which ad element/network domain slipped through.
+    validations:
+      required: true

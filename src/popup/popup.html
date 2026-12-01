@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClearShield Ad Blocker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup" aria-label="ClearShield Controls">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon-32.png" alt="" width="24" height="24" class="brand-icon" id="brand-icon" />
+          <div>
+            <h1 class="brand-title">ClearShield</h1>
+            <p class="status-text" id="global-status" aria-live="polite">Loading…</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="global-toggle"
+          class="switch"
+          role="switch"
+          aria-checked="true"
+          aria-label="Toggle ClearShield globally"
+        >
+          <span class="switch-thumb"></span>
+        </button>
+      </header>
+
+      <section class="card stats-card" aria-labelledby="stats-heading">
+        <div class="stats-top">
+          <div>
+            <h2 id="stats-heading" class="section-label">Blocked on this tab</h2>
+            <p class="stat-total" id="stat-total">—</p>
+          </div>
+          <span class="badge-pill" id="protection-pill">Active</span>
+        </div>
+        <dl class="stat-breakdown">
+          <div class="stat-item">
+            <dt>Network</dt>
+            <dd id="stat-network">—</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Elements</dt>
+            <dd id="stat-cosmetic">0</dd>
+          </div>
+          <div class="stat-item hidden" id="stat-yt-wrap">
+            <dt>YouTube</dt>
+            <dd id="stat-youtube">0</dd>
+          </div>
+        </dl>
+        <p class="stat-hint hidden" id="stat-hint"></p>
+      </section>
+
+      <section class="card site-card" aria-labelledby="site-heading">
+        <h2 id="site-heading" class="section-label">Current site</h2>
+        <div class="site-row">
+          <span class="site-host" id="site-hostname" title="">—</span>
+          <button type="button" id="site-toggle-btn" class="btn btn-secondary" disabled>
+            Pause on site
+          </button>
+        </div>
+        <div class="reload-banner hidden" id="reload-banner" role="status">
+          <span>Reload to apply network rule changes.</span>
+          <button type="button" id="reload-tab-btn" class="btn btn-link">Reload</button>
+        </div>
+      </section>
+
+      <section class="card yt-banner hidden" id="yt-banner" aria-label="YouTube Module Status">
+        <div class="yt-row">
+          <div>
+            <span class="yt-title">YouTube Module</span>
+            <span class="yt-status" id="yt-module-status">Enabled</span>
+          </div>
+          <button type="button" id="open-yt-options" class="btn btn-link">Configure</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button type="button" id="open-options-btn" class="btn btn-ghost">
+          Settings &amp; Filter Lists
+        </button>
+        <span class="privacy-tag" title="Zero telemetry, zero analytics">Local &amp; Private</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

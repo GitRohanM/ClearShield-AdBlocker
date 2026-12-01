@@ -1,0 +1,47 @@
+{
+  "name": "clearshield-adblocker",
+  "version": "1.0.0",
+  "description": "Lightweight, privacy-respecting cross-browser ad blocker with declarativeNetRequest, cosmetic filtering, and an isolated YouTube module.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "adblocker",
+    "browser-extension",
+    "manifest-v3",
+    "declarative-net-request",
+    "privacy",
+    "chrome-extension",
+    "firefox-addon",
+    "safari-web-extension",
+    "cosmetic-filtering"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<your-username>/clearshield-adblocker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/<your-username>/clearshield-adblocker/issues"
+  },
+  "homepage": "https://github.com/<your-username>/clearshield-adblocker#readme",
+  "scripts": {
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "convert-filters": "tsx scripts/convert-filters.ts",
+    "build:chromium": "tsx scripts/build.ts chromium",
+    "build:firefox": "tsx scripts/build.ts firefox",
+    "build:safari": "tsx scripts/build.ts safari",
+    "build:all": "npm run generate:icons && npm run convert-filters && tsx scripts/build.ts all",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "webextension-polyfill": "^0.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/webextension-polyfill": "^0.12.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

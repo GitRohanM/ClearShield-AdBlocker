@@ -1,0 +1,84 @@
+[Adblock Plus 2.0]
+! Title: ClearShield Isolated YouTube Filter List
+! Description: Declarative network rules, cosmetic selectors, and data-only JSON strip patterns for youtube.com
+! License: MIT
+!
+! NOTE: Lines prefixed with `!@yt-*` are strictly declarative DATA directives
+! compiled into `rules/youtube-config.json` (zero executable code).
+
+! --- Declarative Player & Feed JSON Keys to Strip ---
+!@yt-player-key adPlacements
+!@yt-player-key playerAds
+!@yt-player-key adSlots
+!@yt-player-key adBreakHeartbeatParams
+!@yt-player-key adSafetyReason
+
+!@yt-feed-key adSlotRenderer
+!@yt-feed-key promotedSparklesWebRenderer
+!@yt-feed-key promotedSparklesTextSearchRenderer
+!@yt-feed-key promotedVideoRenderer
+!@yt-feed-key compactPromotedVideoRenderer
+!@yt-feed-key compactPromotedItemRenderer
+!@yt-feed-key displayAdRenderer
+!@yt-feed-key bannerPromoRenderer
+!@yt-feed-key statementBannerRenderer
+!@yt-feed-key actionCompanionAdRenderer
+!@yt-feed-key inFeedAdLayoutRenderer
+!@yt-feed-key mastheadAdRenderer
+!@yt-feed-key brandVideoSingletonRenderer
+!@yt-feed-key brandVideoShelfRenderer
+!@yt-feed-key mealbarPromoRenderer
+
+! --- Declarative SPA Endpoint Patterns ---
+!@yt-intercept-url /youtubei/v1/player
+!@yt-intercept-url /youtubei/v1/next
+!@yt-intercept-url /youtubei/v1/browse
+!@yt-intercept-url /youtubei/v1/search
+!@yt-intercept-url /youtubei/v1/reel/reel_item_watch
+
+! --- Declarative Anti-Adblock Enforcement Selectors ---
+!@yt-anti-adblock ytd-enforcement-message-view-model
+!@yt-anti-adblock tp-yt-paper-dialog:has(ytd-enforcement-message-view-model)
+!@yt-anti-adblock tp-yt-iron-overlay-backdrop.opened
+!@yt-anti-adblock yt-playability-error-supported-renderers:has(ytd-enforcement-message-view-model)
+
+! --- YouTube Ad Network Endpoints ---
+||youtube.com/api/stats/ads^$domain=youtube.com
+||youtube.com/api/stats/atr^$domain=youtube.com
+||youtube.com/pagead/*$domain=youtube.com
+||youtube.com/ptracking^$domain=youtube.com
+||youtube.com/get_midroll_info^$domain=youtube.com
+||youtube.com/youtubei/v1/log_event^$xmlhttprequest,domain=youtube.com
+||googleads.g.doubleclick.net^$domain=youtube.com
+||static.doubleclick.net^$domain=youtube.com
+||ad.doubleclick.net^$domain=youtube.com
+||pubads.g.doubleclick.net^$domain=youtube.com
+||s0.2mdn.net^$domain=youtube.com
+||jnn-pa.googleapis.com^$xmlhttprequest,domain=youtube.com
+
+! --- YouTube Cosmetic Rules (Ad Slots, Overlays, Promoted Cards, Shorts Ads) ---
+youtube.com##ytd-ad-slot-renderer
+youtube.com##ytd-in-feed-ad-layout-renderer
+youtube.com##ytd-banner-promo-renderer
+youtube.com##ytd-statement-banner-renderer
+youtube.com##ytd-promoted-sparkles-web-renderer
+youtube.com##ytd-promoted-sparkles-text-search-renderer
+youtube.com##ytd-promoted-video-renderer
+youtube.com##ytd-compact-promoted-video-renderer
+youtube.com##ytd-display-ad-renderer
+youtube.com##ytd-action-companion-ad-renderer
+youtube.com##ytd-companion-slot-renderer
+youtube.com##ytd-player-legacy-desktop-watch-ads-renderer
+youtube.com##ytd-rich-item-renderer:has(ytd-ad-slot-renderer)
+youtube.com##ytd-rich-section-renderer:has(ytd-statement-banner-renderer)
+youtube.com##ytd-rich-section-renderer:has(ytd-brand-video-shelf-renderer)
+youtube.com##ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"]
+youtube.com##ytd-reel-video-renderer:has(ytd-ad-slot-renderer)
+youtube.com###masthead-ad
+youtube.com###player-ads
+youtube.com###merch-shelf
+youtube.com##.ytp-ad-overlay-container
+youtube.com##.ytp-ad-text-overlay
+youtube.com##.ytp-ad-image-overlay
+youtube.com##.ytp-ad-module .ytp-ad-overlay-slot
+youtube.com##.video-ads.ytp-ad-module > .ytp-ad-overlay-container

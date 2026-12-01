@@ -1,0 +1,42 @@
+name: YouTube Module Issue
+description: Report missed YouTube ads, anti-adblock prompts, or broken playback
+title: "[YouTube]: "
+labels: ["youtube"]
+body:
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome / Edge / Brave / Opera
+        - Firefox
+        - Safari
+    validations:
+      required: true
+  - type: dropdown
+    id: yt_surface
+    attributes:
+      label: Where on YouTube?
+      options:
+        - Video watch page (pre-roll / mid-roll / overlay)
+        - Home feed / Search promoted cards
+        - Shorts feed
+        - Anti-adblock enforcement modal
+    validations:
+      required: true
+  - type: checkboxes
+    id: yt_toggles
+    attributes:
+      label: YouTube Module Toggles Enabled
+      options:
+        - label: Master YouTube Module enabled
+        - label: Strip Player & Feed Ad Responses
+        - label: Hide Ad Overlays & Promoted Cards
+        - label: Handle Anti-Adblock Prompts
+  - type: textarea
+    id: details
+    attributes:
+      label: Details (Optional DOM selector or player JSON key observed)
+      description: Include whether it happens on direct page load, SPA navigation, or both.
+    validations:
+      required: true

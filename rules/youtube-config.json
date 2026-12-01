@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-01T07:56:40.753Z",
+  "playerAdKeys": [
+    "adPlacements",
+    "playerAds",
+    "adSlots",
+    "adBreakHeartbeatParams",
+    "adSafetyReason"
+  ],
+  "feedAdRendererKeys": [
+    "adSlotRenderer",
+    "promotedSparklesWebRenderer",
+    "promotedSparklesTextSearchRenderer",
+    "promotedVideoRenderer",
+    "compactPromotedVideoRenderer",
+    "compactPromotedItemRenderer",
+    "displayAdRenderer",
+    "bannerPromoRenderer",
+    "statementBannerRenderer",
+    "actionCompanionAdRenderer",
+    "inFeedAdLayoutRenderer",
+    "mastheadAdRenderer",
+    "brandVideoSingletonRenderer",
+    "brandVideoShelfRenderer",
+    "mealbarPromoRenderer"
+  ],
+  "interceptUrlPatterns": [
+    "/youtubei/v1/player",
+    "/youtubei/v1/next",
+    "/youtubei/v1/browse",
+    "/youtubei/v1/search",
+    "/youtubei/v1/reel/reel_item_watch"
+  ],
+  "cosmeticSelectors": [
+    "ytd-ad-slot-renderer",
+    "ytd-in-feed-ad-layout-renderer",
+    "ytd-banner-promo-renderer",
+    "ytd-statement-banner-renderer",
+    "ytd-promoted-sparkles-web-renderer",
+    "ytd-promoted-sparkles-text-search-renderer",
+    "ytd-promoted-video-renderer",
+    "ytd-compact-promoted-video-renderer",
+    "ytd-display-ad-renderer",
+    "ytd-action-companion-ad-renderer",
+    "ytd-companion-slot-renderer",
+    "ytd-player-legacy-desktop-watch-ads-renderer",
+    "ytd-rich-item-renderer:has(ytd-ad-slot-renderer)",
+    "ytd-rich-section-renderer:has(ytd-statement-banner-renderer)",
+    "ytd-rich-section-renderer:has(ytd-brand-video-shelf-renderer)",
+    "ytd-engagement-panel-section-list-renderer[target-id=\"engagement-panel-ads\"]",
+    "#masthead-ad",
+    "#player-ads",
+    "#merch-shelf",
+    ".ytp-ad-overlay-container",
+    ".ytp-ad-text-overlay",
+    ".ytp-ad-image-overlay",
+    ".ytp-ad-module .ytp-ad-overlay-slot",
+    ".video-ads.ytp-ad-module > .ytp-ad-overlay-container",
+    "ytd-reel-video-renderer:has(ytd-ad-slot-renderer)"
+  ],
+  "antiAdblockSelectors": [
+    "ytd-enforcement-message-view-model",
+    "tp-yt-paper-dialog:has(ytd-enforcement-message-view-model)",
+    "tp-yt-iron-overlay-backdrop.opened",
+    "yt-playability-error-supported-renderers:has(ytd-enforcement-message-view-model)"
+  ],
+  "adStateSelectors": {
+    "adShowing": ".ad-showing, .ad-interrupting",
+    "skipButton": [
+      ".ytp-skip-ad-button",
+      ".ytp-ad-skip-button",
+      ".ytp-ad-skip-button-modern",
+      "button.ytp-ad-skip-button-modern"
+    ],
+    "videoElement": "video.html5-main-video"
+  }
+}

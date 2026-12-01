@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClearShield Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Settings Navigation">
+        <div class="brand">
+          <img src="../icons/icon-48.png" alt="" width="32" height="32" />
+          <div>
+            <h1>ClearShield</h1>
+            <p class="subtitle">Privacy-first Ad Blocker</p>
+          </div>
+        </div>
+        <nav class="nav" role="tablist" aria-orientation="vertical">
+          <button type="button" role="tab" class="nav-btn active" data-tab="lists" aria-selected="true">
+            Filter Lists
+          </button>
+          <button type="button" role="tab" class="nav-btn" data-tab="youtube" aria-selected="false">
+            YouTube Module
+          </button>
+          <button type="button" role="tab" class="nav-btn" data-tab="allowlist" aria-selected="false">
+            Allowlist
+          </button>
+          <button type="button" role="tab" class="nav-btn" data-tab="custom" aria-selected="false">
+            Custom Rules
+          </button>
+          <button type="button" role="tab" class="nav-btn" data-tab="settings" aria-selected="false">
+            Import / Export
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <span>Zero telemetry · Local only</span>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+        <!-- TAB 1: Filter Lists -->
+        <section id="panel-lists" class="panel" role="tabpanel">
+          <h2>Filter Lists</h2>
+          <p class="lead">
+            Enable or disable built-in declarative rulesets. Static rules run natively inside the browser's network stack with minimal overhead.
+          </p>
+
+          <div class="card list-cards">
+            <div class="toggle-row">
+              <div>
+                <strong>Ads &amp; Ad Networks</strong>
+                <p class="muted" id="meta-ads">Blocks banner ads, popups, ad exchanges, and ad containers.</p>
+              </div>
+              <input type="checkbox" id="list-ads" class="checkbox-switch" aria-label="Enable Ads filter list" />
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong>Trackers &amp; Analytics</strong>
+                <p class="muted" id="meta-trackers">Blocks behavioral analytics, beacons, and third-party tracking scripts.</p>
+              </div>
+              <input type="checkbox" id="list-trackers" class="checkbox-switch" aria-label="Enable Trackers filter list" />
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <strong>Annoyances</strong>
+                <p class="muted" id="meta-annoyances">Optional: hides cookie banners, newsletter overlays, and social widgets.</p>
+              </div>
+              <input type="checkbox" id="list-annoyances" class="checkbox-switch" aria-label="Enable Annoyances filter list" />
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Browser Rule Quota &amp; Capabilities</h3>
+            <p class="muted">Detected dynamically via WebExtension feature detection (no browser sniffing).</p>
+            <div class="quota-bar-wrap">
+              <div class="quota-label">
+                <span>Dynamic rules used</span>
+                <span id="quota-dynamic-text">0 / 5,000</span>
+              </div>
+              <div class="quota-bar">
+                <div class="quota-fill" id="quota-dynamic-fill" style="width: 0%"></div>
+              </div>
+            </div>
+            <dl class="caps-grid" id="caps-grid"></dl>
+          </div>
+
+          <div class="card">
+            <h3>Remote Filter Subscriptions (Opt-In, Data Only)</h3>
+            <p class="muted">
+              Add an HTTPS filter list (EasyList/uBlock syntax) or YouTube declarative JSON config URL. Remote files are parsed strictly as data—never executed.
+            </p>
+            <form id="sub-form" class="inline-form">
+              <input type="text" id="sub-name" placeholder="List name (e.g., My YouTube Rules)" aria-label="Subscription name" />
+              <input type="url" id="sub-url" placeholder="https://example.com/filters.txt" required aria-label="Subscription HTTPS URL" />
+              <select id="sub-target" aria-label="Subscription target">
+                <option value="custom">General Filter List</option>
+                <option value="youtube">YouTube Data Config</option>
+              </select>
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+            <ul id="sub-list" class="item-list"></ul>
+          </div>
+        </section>
+
+        <!-- TAB 2: YouTube Module -->
+        <section id="panel-youtube" class="panel hidden" role="tabpanel">
+          <h2>Isolated YouTube Module</h2>
+          <p class="lead">
+            Self-contained YouTube ad-blocking module with its own toggle, static network ruleset, MAIN-world JSON sanitizer, cosmetic hiding, and anti-adblock handling.
+          </p>
+
+          <div class="card list-cards">
+            <div class="toggle-row">
+              <div>
+                <strong>Enable YouTube Module</strong>
+                <p class="muted" id="meta-youtube">Master switch for all YouTube network, player-data, and cosmetic rules.</p>
+              </div>
+              <input type="checkbox" id="yt-enabled" class="checkbox-switch" aria-label="Enable YouTube module" />
+            </div>
+
+            <div class="toggle-row sub-toggle">
+              <div>
+                <strong>Strip Player &amp; Feed Ad Responses</strong>
+                <p class="muted">Removes ad placements from initial page data and SPA API responses before playback.</p>
+              </div>
+              <input type="checkbox" id="yt-strip-player" class="checkbox-switch" aria-label="Strip YouTube player ads" />
+            </div>
+
+            <div class="toggle-row sub-toggle">
+              <div>
+                <strong>Hide Ad Overlays &amp; Promoted Cards</strong>
+                <p class="muted">Applies YouTube-specific CSS selectors for masthead ads, Shorts ads, and promoted slots.</p>
+              </div>
+              <input type="checkbox" id="yt-cosmetic" class="checkbox-switch" aria-label="Hide YouTube cosmetic ads" />
+            </div>
+
+            <div class="toggle-row sub-toggle">
+              <div>
+                <strong>Handle Anti-Adblock Prompts</strong>
+                <p class="muted">Gracefully suppresses enforcement modals and restores video playback/scroll.</p>
+              </div>
+              <input type="checkbox" id="yt-anti-adblock" class="checkbox-switch" aria-label="Handle YouTube anti-adblock prompts" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Declarative YouTube Selectors &amp; Patterns (JSON Data)</h3>
+                <p class="muted">Update selectors and JSON keys here without updating extension code.</p>
+              </div>
+              <button type="button" id="yt-reset-config" class="btn btn-secondary">Reset Defaults</button>
+            </div>
+            <textarea id="yt-config-editor" class="code-editor" rows="14" spellcheck="false" aria-label="YouTube declarative JSON configuration"></textarea>
+            <div class="actions-row">
+              <button type="button" id="yt-save-config" class="btn btn-primary">Save YouTube Config</button>
+              <span id="yt-config-status" class="muted"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Allowlist -->
+        <section id="panel-allowlist" class="panel hidden" role="tabpanel">
+          <h2>Allowlisted Sites</h2>
+          <p class="lead">
+            Blocking (both network and cosmetic) is paused on domains in this list, including their subdomains.
+          </p>
+
+          <div class="card">
+            <form id="allowlist-form" class="inline-form">
+              <input
+                type="text"
+                id="allowlist-input"
+                placeholder="example.com"
+                required
+                aria-label="Domain to allowlist"
+              />
+              <button type="submit" class="btn btn-primary">Add Site</button>
+            </form>
+            <ul id="allowlist-items" class="item-list"></ul>
+          </div>
+        </section>
+
+        <!-- TAB 4: Custom Rules -->
+        <section id="panel-custom" class="panel hidden" role="tabpanel">
+          <h2>Custom User Rules</h2>
+          <p class="lead">
+            Write EasyList / uBlock Origin style network or cosmetic rules, one per line. Comments start with <code>!</code>.
+          </p>
+
+          <div class="card">
+            <div class="examples-box">
+              <code>||ads.example.com^$third-party</code>
+              <code>@@||trusted.example.com^$document</code>
+              <code>example.com##.sponsored-banner</code>
+              <code>example.com#@#.keep-this-box</code>
+            </div>
+            <textarea
+              id="custom-rules-editor"
+              class="code-editor"
+              rows="14"
+              spellcheck="false"
+              placeholder="! Add custom network or cosmetic rules here&#10;||tracker.example.net^&#10;example.com##.promo-sidebar"
+              aria-label="Custom filter rules"
+            ></textarea>
+            <div class="actions-row">
+              <button type="button" id="save-custom-rules" class="btn btn-primary">Save &amp; Compile Rules</button>
+              <span id="custom-rules-summary" class="muted"></span>
+            </div>
+            <ul id="custom-rules-errors" class="error-list hidden" aria-live="polite"></ul>
+          </div>
+        </section>
+
+        <!-- TAB 5: Settings & Import/Export -->
+        <section id="panel-settings" class="panel hidden" role="tabpanel">
+          <h2>Appearance &amp; Backup</h2>
+          <p class="lead">
+            Your preferences sync via <code>storage.sync</code>; larger custom rules and filter data stay local in <code>storage.local</code>.
+          </p>
+
+          <div class="card">
+            <h3>Theme</h3>
+            <div class="radio-group" role="radiogroup" aria-label="Color theme">
+              <label><input type="radio" name="theme" value="system" /> System default</label>
+              <label><input type="radio" name="theme" value="light" /> Light</label>
+              <label><input type="radio" name="theme" value="dark" /> Dark</label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Export &amp; Import Configuration</h3>
+            <p class="muted">
+              Back up your settings, allowlist, custom rules, YouTube config overrides, and subscriptions to a portable JSON file.
+            </p>
+            <div class="actions-row">
+              <button type="button" id="export-btn" class="btn btn-primary">Export JSON</button>
+              <label class="btn btn-secondary file-btn">
+                Import JSON
+                <input type="file" id="import-file" accept="application/json,.json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="card privacy-card">
+            <h3>Privacy Commitment</h3>
+            <p class="muted">
+              ClearShield collects zero telemetry, sends zero analytics pings, and never downloads or executes remote code. All filtering runs locally inside your browser.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

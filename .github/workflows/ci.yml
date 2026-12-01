@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-build:
+    name: Typecheck, Test & Build Targets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Production build (Chromium, Firefox, Safari)
+        env:
+          NODE_ENV: production
+        run: npm run build:all
+
+      - name: Package browser zips
+        run: |
+          mkdir -p artifacts
+          (cd dist/chromium && zip -r ../../artifacts/clearshield-chromium.zip .)
+          (cd dist/firefox && zip -r ../../artifacts/clearshield-firefox.zip .)
+          (cd dist/safari-src && zip -r ../../artifacts/clearshield-safari-src.zip .)
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: clearshield-builds
+          path: artifacts/*.zip
+          retention-days: 14

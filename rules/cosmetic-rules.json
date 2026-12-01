@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-01T07:56:40.753Z",
+  "rulesets": {
+    "ads": {
+      "generic": [
+        "ins.adsbygoogle",
+        ".adsbygoogle",
+        "iframe[src*=\"doubleclick.net\"]",
+        "iframe[src*=\"googlesyndication.com\"]",
+        "iframe[id^=\"google_ads_iframe\"]",
+        "div[id^=\"google_ads_iframe\"]",
+        "div[id^=\"div-gpt-ad\"]",
+        "[data-ad-slot]",
+        "[data-ad-client]",
+        "[data-google-query-id]",
+        ".ad-banner",
+        ".ad-leaderboard",
+        ".ad-skyscraper",
+        ".ad-rectangle",
+        ".ad-sidebar",
+        ".ad-slot",
+        ".ad-wrapper",
+        ".ad-container",
+        ".advert-container",
+        ".advertisement-wrapper",
+        ".sponsored-content-widget",
+        ".taboola-widget",
+        ".OUTBRAIN",
+        "[id^=\"taboola-\"]",
+        "[data-widget-id^=\"outbrain\"]",
+        ".trc_related_container",
+        ".mgid-widget",
+        ".revcontent-widget",
+        "aside[aria-label=\"Advertisement\"]",
+        "section[aria-label=\"Advertisement\"]"
+      ],
+      "domains": {
+        "reddit.com": [
+          "shreddit-ad-post",
+          ".promotedlink"
+        ],
+        "x.com": [
+          "div[data-testid=\"placementTracking\"]"
+        ],
+        "forbes.com": [
+          ".fbs-ad--top-wrapper",
+          ".top-ad-container"
+        ],
+        "cnn.com": [
+          ".ad-slot-header",
+          ".ad-slot-rail"
+        ],
+        "bbc.com": [
+          ".dotcom-ad"
+        ],
+        "theguardian.com": [
+          ".ad-slot-container",
+          ".top-banner-ad-container"
+        ],
+        "bing.com": [
+          "li.b_ad"
+        ],
+        "duckduckgo.com": [
+          ".results--ads"
+        ],
+        "yahoo.com": [
+          ".stream-ad"
+        ],
+        "fandom.com": [
+          ".top-ads-container",
+          ".bottom-ads-container",
+          ".gpt-ad"
+        ]
+      },
+      "exceptions": {
+        "github.com": [
+          ".ad-container"
+        ],
+        "developer.mozilla.org": [
+          ".ad-wrapper"
+        ]
+      },
+      "excludedGeneric": {}
+    },
+    "trackers": {
+      "generic": [
+        "img[width=\"1\"][height=\"1\"][src*=\"scorecardresearch\"]",
+        "img[width=\"1\"][height=\"1\"][src*=\"facebook.com/tr\"]",
+        "img[width=\"1\"][height=\"1\"][src*=\"doubleclick\"]",
+        "img[width=\"1\"][height=\"1\"][src*=\"quantserve\"]"
+      ],
+      "domains": {},
+      "exceptions": {},
+      "excludedGeneric": {}
+    },
+    "annoyances": {
+      "generic": [
+        "#onetrust-banner-sdk",
+        "#onetrust-consent-sdk",
+        "#CybotCookiebotDialog",
+        "#CybotCookiebotDialogBodyUnderlay",
+        "#qc-cmp2-container",
+        "#truste-consent-track",
+        "#didomi-host",
+        ".cc-window.cc-banner",
+        ".cookie-consent-banner",
+        ".cookie-notice-container",
+        ".gdpr-banner",
+        ".newsletter-popup-overlay",
+        ".exit-intent-modal",
+        ".social-share-floating-bar",
+        ".push-notification-prompt"
+      ],
+      "domains": {},
+      "exceptions": {},
+      "excludedGeneric": {}
+    },
+    "youtube": {
+      "generic": [],
+      "domains": {
+        "youtube.com": [
+          "ytd-ad-slot-renderer",
+          "ytd-in-feed-ad-layout-renderer",
+          "ytd-banner-promo-renderer",
+          "ytd-statement-banner-renderer",
+          "ytd-promoted-sparkles-web-renderer",
+          "ytd-promoted-sparkles-text-search-renderer",
+          "ytd-promoted-video-renderer",
+          "ytd-compact-promoted-video-renderer",
+          "ytd-display-ad-renderer",
+          "ytd-action-companion-ad-renderer",
+          "ytd-companion-slot-renderer",
+          "ytd-player-legacy-desktop-watch-ads-renderer",
+          "ytd-rich-item-renderer:has(ytd-ad-slot-renderer)",
+          "ytd-rich-section-renderer:has(ytd-statement-banner-renderer)",
+          "ytd-rich-section-renderer:has(ytd-brand-video-shelf-renderer)",
+          "ytd-engagement-panel-section-list-renderer[target-id=\"engagement-panel-ads\"]",
+          "ytd-reel-video-renderer:has(ytd-ad-slot-renderer)",
+          "#masthead-ad",
+          "#player-ads",
+          "#merch-shelf",
+          ".ytp-ad-overlay-container",
+          ".ytp-ad-text-overlay",
+          ".ytp-ad-image-overlay",
+          ".ytp-ad-module .ytp-ad-overlay-slot",
+          ".video-ads.ytp-ad-module > .ytp-ad-overlay-container"
+        ]
+      },
+      "exceptions": {},
+      "excludedGeneric": {}
+    }
+  }
+}

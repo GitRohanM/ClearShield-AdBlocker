@@ -1,0 +1,40 @@
+[Adblock Plus 2.0]
+! Title: ClearShield Curated Annoyances List (Opt-In)
+! Description: Cookie consent banners, newsletter popups, and social share overlays
+! License: MIT
+
+! --- Consent Management Scripts (Opt-In) ---
+||cdn.cookielaw.org^$third-party
+||consent.cookiebot.com^$third-party
+||consentcdn.cookiebot.com^$third-party
+||quantcast.mgr.consensu.org^$third-party
+||cmp.quantcast.com^$third-party
+||cdn.privacy-mgmt.com^$third-party
+||consent.trustarc.com^$third-party
+||sdk.privacy-center.org^$third-party
+||cdn.iubenda.com/cs/$script,third-party
+
+! --- Newsletter & Push Prompt Scripts ---
+||cdn.onesignal.com^$third-party
+||sumo.com^$third-party
+||optinmonster.com^$third-party
+||a.omappapi.com^$third-party
+||static.klaviyo.com/onsite/js/$script,third-party
+||chimpstatic.com/mcjs-connected/$script,third-party
+
+! --- Cosmetic Annoyance Selectors ---
+###onetrust-banner-sdk
+###onetrust-consent-sdk
+###CybotCookiebotDialog
+###CybotCookiebotDialogBodyUnderlay
+###qc-cmp2-container
+###truste-consent-track
+###didomi-host
+##.cc-window.cc-banner
+##.cookie-consent-banner
+##.cookie-notice-container
+##.gdpr-banner
+##.newsletter-popup-overlay
+##.exit-intent-modal
+##.social-share-floating-bar
+##.push-notification-prompt
