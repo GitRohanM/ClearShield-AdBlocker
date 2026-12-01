@@ -18,19 +18,21 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/<your-username>/clearshield-adblocker.git"
+    "url": "https://github.com/GitRohanM/ClearShield-AdBlocker.git"
   },
   "bugs": {
-    "url": "https://github.com/<your-username>/clearshield-adblocker/issues"
+    "url": "https://github.com/GitRohanM/ClearShield-AdBlocker/issues"
   },
-  "homepage": "https://github.com/<your-username>/clearshield-adblocker#readme",
+  "homepage": "https://github.com/GitRohanM/ClearShield-AdBlocker#readme",
   "scripts": {
     "generate:icons": "node scripts/generate-icons.mjs",
     "convert-filters": "tsx scripts/convert-filters.ts",
     "build:chromium": "tsx scripts/build.ts chromium",
     "build:firefox": "tsx scripts/build.ts firefox",
     "build:safari": "tsx scripts/build.ts safari",
-    "build:all": "npm run generate:icons && npm run convert-filters && tsx scripts/build.ts all",
+    "build:universal": "tsx scripts/build.ts universal",
+    "build:userscript": "tsx scripts/build-userscript.ts",
+    "build:all": "npm run generate:icons && npm run convert-filters && tsx scripts/build.ts all && tsx scripts/build-userscript.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts"
   },

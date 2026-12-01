@@ -18,8 +18,8 @@ All pull requests must uphold these non-negotiable standards:
 Prerequisites: **Node.js 20+** and **npm**.
 
 ```bash
-git clone https://github.com/<your-username>/clearshield-adblocker.git
-cd clearshield-adblocker
+git clone https://github.com/GitRohanM/ClearShield-AdBlocker.git
+cd ClearShield-AdBlocker
 npm ci
 npm run build:all
 ```

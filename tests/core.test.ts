@@ -30,6 +30,16 @@ test('generateManifest emits browser-appropriate MV3 manifests with minimal perm
   assert.equal(safari.web_accessible_resources?.length, 1);
   assert.deepEqual(safari.web_accessible_resources?.[0].matches, ['*://*.youtube.com/*']);
 
+  const universal = generateManifest('universal', '1.0.0');
+  assert.equal(universal.manifest_version, 3);
+  assert.deepEqual(universal.background, {
+    service_worker: 'background/index.js',
+    scripts: ['background/index.js'],
+  });
+  assert.equal(universal.browser_specific_settings?.gecko.strict_min_version, '128.0');
+  assert.equal(universal.web_accessible_resources?.length, 1);
+  assert.equal(universal.minimum_chrome_version, undefined);
+
   // Verify MAIN-world YouTube content script is declared at document_start
   const ytMain = chromium.content_scripts.find((cs) => cs.world === 'MAIN');
   assert.ok(ytMain);

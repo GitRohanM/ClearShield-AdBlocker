@@ -3,7 +3,7 @@
  * Produces a minimal-permission manifest per browser target from one definition.
  */
 
-export type BuildTarget = 'chromium' | 'firefox' | 'safari';
+export type BuildTarget = 'chromium' | 'firefox' | 'safari' | 'universal';
 
 export interface ManifestRuleResource {
   id: string;
@@ -34,7 +34,8 @@ export interface ExtensionManifest {
   };
   background:
     | { service_worker: string }
-    | { scripts: string[] };
+    | { scripts: string[] }
+    | { service_worker: string; scripts: string[] };
   content_scripts: Array<{
     matches: string[];
     js: string[];
@@ -166,6 +167,38 @@ export function generateManifest(
           strict_min_version: '128.0',
         },
       },
+    };
+  }
+
+  if (target === 'universal') {
+    // Unified cross-browser MV3 manifest (WECG / MDN standard):
+    // - Chrome/Edge/Brave/Opera 121+ & Safari 16.4+ run `service_worker` and ignore `scripts`
+    // - Firefox 128+ runs `scripts` as a non-persistent event page and ignores `service_worker`
+    // - Scoped `web_accessible_resources` provides fallback MAIN-world loading on older Safari
+    return {
+      ...base,
+      background: {
+        service_worker: 'background/index.js',
+        scripts: ['background/index.js'],
+      },
+      browser_specific_settings: {
+        gecko: {
+          id: 'clearshield@clearshield.ext',
+          strict_min_version: '128.0',
+          data_collection_permissions: {
+            required: ['none'],
+          },
+        },
+        gecko_android: {
+          strict_min_version: '128.0',
+        },
+      },
+      web_accessible_resources: [
+        {
+          resources: ['youtube/youtube-main.js'],
+          matches: ['*://*.youtube.com/*'],
+        },
+      ],
     };
   }
 

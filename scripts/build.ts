@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as esbuild from 'esbuild';
 import { generateManifest, type BuildTarget } from './generate-manifest.js';
+import { zipDirectory } from './zip-dir.js';
 
 const ROOT = process.cwd();
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
@@ -20,6 +21,7 @@ const TARGET_OUT_DIRS: Record<BuildTarget, string> = {
   chromium: path.join(ROOT, 'dist', 'chromium'),
   firefox: path.join(ROOT, 'dist', 'firefox'),
   safari: path.join(ROOT, 'dist', 'safari-src'),
+  universal: path.join(ROOT, 'dist', 'universal'),
 };
 
 interface EntrySpec {
@@ -135,6 +137,13 @@ async function buildTarget(target: BuildTarget): Promise<void> {
     'utf8',
   );
 
+  // Also emit a clean POSIX-slash, root-level ZIP for the universal build
+  if (target === 'universal') {
+    const zipPath = path.join(ROOT, 'dist', 'clearshield-universal.zip');
+    zipDirectory(outDir, zipPath);
+    console.log(`[build:${target}] Packaged -> ${path.relative(ROOT, zipPath)}`);
+  }
+
   const elapsed = Date.now() - startTime;
   console.log(`[build:${target}] Built -> ${path.relative(ROOT, outDir)} (${elapsed}ms)`);
 }
@@ -143,11 +152,13 @@ async function main(): Promise<void> {
   const arg = (process.argv[2] ?? 'all').toLowerCase();
   const targets: BuildTarget[] =
     arg === 'all'
-      ? ['chromium', 'firefox', 'safari']
-      : arg === 'chromium' || arg === 'firefox' || arg === 'safari'
+      ? ['chromium', 'firefox', 'safari', 'universal']
+      : arg === 'chromium' || arg === 'firefox' || arg === 'safari' || arg === 'universal'
         ? [arg]
         : (() => {
-            throw new Error(`Unknown build target "${arg}". Use chromium, firefox, safari, or all.`);
+            throw new Error(
+              `Unknown build target "${arg}". Use chromium, firefox, safari, universal, or all.`,
+            );
           })();
 
   for (const target of targets) {
