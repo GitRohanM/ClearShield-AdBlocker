@@ -56,7 +56,6 @@ npm run build:chromium    # -> dist/chromium
 npm run build:firefox     # -> dist/firefox
 npm run build:safari      # -> dist/safari-src
 npm run build:universal   # -> dist/universal + dist/clearshield-universal.zip (one package for all browsers)
-npm run build:userscript  # -> dist/clearshield.user.js (single standalone file for userscript managers)
 
 # Regenerate DNR / cosmetic / YouTube JSON from lists/*.txt (or upstream EasyList files)
 npm run convert-filters
@@ -106,9 +105,8 @@ ClearShield uses **runtime feature detection** (`src/shared/capabilities.ts`) ra
 
 ## Installing / Loading Unpacked in Each Browser
 
-### 0. One Universal Package / Single-File Options
-- **Universal Extension (`dist/universal/` & `dist/clearshield-universal.zip`)**: Built with `npm run build:universal` using the WECG/MDN cross-browser manifest (`background.service_worker` + `background.scripts`). Load `dist/universal` directly in Chrome/Edge/Brave/Opera 121+, load `dist/universal/manifest.json` in Firefox 128+ (`about:debugging`), or pass `dist/universal` to `xcrun safari-web-extension-converter`. *(For store uploads, the per-browser builds remain preferred to keep manifests warning-free.)*
-- **Single-File Userscript (`dist/clearshield.user.js`)**: Built with `npm run build:userscript`. Install this one `.user.js` file in Tampermonkey, Violentmonkey, or Safari Userscripts for cosmetic blocking, page-level fetch blocking, and YouTube ad stripping across any browser (`Alt+Shift+C` toggles pause per site). Note: browser security sandboxes prevent userscripts from using native `declarativeNetRequest`, so the full extension provides stronger network-level blocking.
+### 0. Universal Single Package (All Browsers)
+- **Universal Extension (`dist/universal/` & `dist/clearshield-universal.zip`)**: Built with `npm run build:universal` using the WECG/MDN cross-browser manifest (`background.service_worker` + `background.scripts`). Load `dist/universal` directly in Chrome/Edge/Brave/Opera 121+, load `dist/universal/manifest.json` in Firefox 128+ (`about:debugging`), upload `dist/clearshield-universal.zip` to AMO for self-signing, or pass `dist/universal` to `xcrun safari-web-extension-converter`. *(For public store uploads, the per-browser builds below remain preferred to keep manifests warning-free.)*
 
 ### 1. Google Chrome, Microsoft Edge, Brave, Opera (Chromium)
 1. Run `npm run build:all` (or `npm run build:chromium`).

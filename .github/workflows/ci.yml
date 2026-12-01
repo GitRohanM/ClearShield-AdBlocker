@@ -44,13 +44,10 @@ jobs:
           (cd dist/firefox && zip -r ../../artifacts/clearshield-firefox.zip .)
           (cd dist/safari-src && zip -r ../../artifacts/clearshield-safari-src.zip .)
           cp dist/clearshield-universal.zip artifacts/clearshield-universal.zip
-          cp dist/clearshield.user.js artifacts/clearshield.user.js
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: clearshield-builds
-          path: |
-            artifacts/*.zip
-            artifacts/*.user.js
+          path: artifacts/*.zip
           retention-days: 14

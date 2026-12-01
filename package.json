@@ -31,8 +31,7 @@
     "build:firefox": "tsx scripts/build.ts firefox",
     "build:safari": "tsx scripts/build.ts safari",
     "build:universal": "tsx scripts/build.ts universal",
-    "build:userscript": "tsx scripts/build-userscript.ts",
-    "build:all": "npm run generate:icons && npm run convert-filters && tsx scripts/build.ts all && tsx scripts/build-userscript.ts",
+    "build:all": "npm run generate:icons && npm run convert-filters && tsx scripts/build.ts all",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts"
   },
